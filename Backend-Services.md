@@ -16,7 +16,8 @@ Describe database security rules and how/where they are set.
 Describe how all metrics are collected referring to specific services on the backend (e.g. Firebase Analytics).
 
 ## A/B Testing
-Describe any A/B tests you have set up including what is being tested and the metrics used to evaluate.
+### Background Color A/B Test:
+We set up an A/B Test using Firebase Remote Config and a variable in Flutterflow to change the background color of the app. We have the default background color #F1EFED one variant with hex code #4C4B39EF which we use Firebase to roll out to users to test both background colors.
 
 ## Remote Configuration
 If Remote Configuration is used with your app, then describe the configurations controlled by it and the typical instances in which a component would be updated.
