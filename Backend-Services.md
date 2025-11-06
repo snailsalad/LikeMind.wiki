@@ -20,7 +20,8 @@ Describe how all metrics are collected referring to specific services on the bac
 We set up an A/B Test using Firebase Remote Config and a variable in Flutterflow to change the background color of the app. We have the default background color #F1EFED one variant with hex code #4C4B39EF which we use Firebase to roll out to users to test both background colors.
 
 ## Remote Configuration
-If Remote Configuration is used with your app, then describe the configurations controlled by it and the typical instances in which a component would be updated.
+### Background Color
+We use a Remote Configuration variable set up in Firebase to manage the background color on our app. We use the variable backgroundColor in Flutterflow which takes its value from Firebase Remote Config, so that we can easily change our background color quickly when we need to and to conduct A/B Testing.
 
 ## Other
 List and describe any other services you used (e.g. Firebase messaging)
