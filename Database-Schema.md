@@ -83,7 +83,7 @@ Collections:
 * lastMessageUser references the user who sent the last message.
 * Has a messages subcollection.
 
-#### chats/{chatId}/messages Subcollection
+#### `chats/{chatId}/messages` Subcollection
 
 **Purpose**: Stores individual messages belonging to a specific chat.
 
@@ -94,7 +94,7 @@ Collections:
 * senderID corresponds to a user’s UID (users/{uid}).
 * Belongs to its parent chat document chats/{chatId}.
 
-### nps_responses Collection
+### `nps_responses` Collection
 
 **Purpose**: Stores NPS survey responses associated with users.
 
