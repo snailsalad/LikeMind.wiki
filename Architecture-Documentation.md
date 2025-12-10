@@ -22,32 +22,32 @@ FlutterFlow organizes the project around:
 * Pages – Each functional screen (Login, Signup, Discovery Feed, Profile, Chat, Friends List, Settings).
 * Components – Reusable UI widgets such as match cards, chat bubbles, profile headers, and interest chips.
 * Actions – Event-driven logic attached to UI elements (button presses, screen loads). Includes:
- * Firebase queries
- * Document creation/update operations
- * Navigation routes
- * Conditional logic
+>  * Firebase queries
+>  * Document creation/update operations
+>  * Navigation routes
+>  * Conditional logic
 * Theme and Design Tokens – Shared global style tokens (colors, typography, spacing) synchronized with Figma.
 
 ### Design → Development Workflow (Figma → FlutterFlow)
 
 1. UI/UX Prototyping in Figma
 
- * Screens are drafted with layout grids, spacing rules, and interactive annotations.
- * Color palettes and typography are defined as shared styles.
+>  * Screens are drafted with layout grids, spacing rules, and interactive annotations.
+>  * Color palettes and typography are defined as shared styles.
 
 2. Design Tokens Export
 
- * Colors, icons, and styling guidelines replicated in FlutterFlow’s theme settings.
+>  * Colors, icons, and styling guidelines replicated in FlutterFlow’s theme settings.
 
 3. Component Mapping
 
- * Figma components (cards, buttons, chips) become FlutterFlow components.
- * Naming conventions preserved to maintain UI parity.
+>  * Figma components (cards, buttons, chips) become FlutterFlow components.
+>  * Naming conventions preserved to maintain UI parity.
 
 4. Page Assembly
 
- * Developers assemble UI in FlutterFlow using the approved components.
- * All interactions (queries, actions, API calls) added at this stage.
+>  * Developers assemble UI in FlutterFlow using the approved components.
+>  * All interactions (queries, actions, API calls) added at this stage.
 
 ### State Management
 
@@ -58,7 +58,6 @@ FlutterFlow uses:
 * Firestore Stream Builders – Real-time binding of Firestore documents to UI.
 
 No custom provider/BLoC pattern is used unless manually added outside FlutterFlow’s editor.
-
 
 ## Backend Architecture.  
 The backend of the LikeMind app leverages Firebase for key functionalities such as user authentication, data storage, and app analytics. Firebase tools used in the backend include Firestore (NoSQL database), Firebase Authentication, and Firebase Analytics.
