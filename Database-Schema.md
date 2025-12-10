@@ -109,8 +109,6 @@ Collections:
 
 Stores core user profile information:
 
-* Field | Type | Description
-* -- | -- | --
 * `email` | string | User’s email (matches Auth email).
 * `display_name` | string | Name shown in the app.
 * `photo_url` | Image Path | Public URL to profile picture in Firebase Storage.
@@ -134,57 +132,151 @@ Stores core user profile information:
 
 `friend_requests` Collection
 
-* Field | Type | Description
-* -- | -- | --
 * `fromUserRef` | reference | Reference to sending user (users/{uid}).
 * `toUserRef` | reference | Reference to receiving user (users/{uid}).
 * `status` | string | "pending", "accepted", or "declined".
-* `createdAt` | timestamp | Request creation time.
-* `respondedAt` | timestamp/null | Time of acceptance/decline; null while pending.
+* `createdAt` | DateTime | Request creation time.
+* `respondedAt` | DateTime | Time of acceptance/decline; null while pending.
 
 `chats` Collection
 
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Field | Type | Description
--- | -- | --
-users | array<reference> | List of participating users (users/{uid}).
-lastMessage | string | Optional: path or content summary of last message.
-lastMessageUser | reference | Reference to user who sent the last message.
-messages | (denormalized) | Sometimes used as preview; full messages live in subcollection.
-lastMessageTime | timestamp | Timestamp of latest message in this chat.
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+* `users` | list<reference(users)> | List of participating users (users/{uid}).
+* `lastMessage` | reference(messages)| Optional: path or content summary of last message.
+* `lastMessageUser` | reference(users) | Reference to user who sent the last message.
+* `messages` | list<reference(messages)> | Sometimes used as preview; full messages live in subcollection.
+* `lastMessageTime` | DateTime | Timestamp of latest message in this chat.
 
 `chats/{chatId}/messages` Subcollection
 
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Field | Type | Description
--- | -- | --
-senderID | string | UID of sending user (users/{uid}).
-content | string | Text of the message.
-timestamp | timestamp | When the message was sent (server time).
 
-</body></html><!--EndFragment-->
-</body>
-</html>
+* `senderID` | reference(users) | UID of sending user (users/{uid}).
+* `content` | string | Text of the message.
+* `timestamp` | DateTime | When the message was sent (server time).
 
 `nps_responses` Collection
 
-<html><body>
-<!--StartFragment--><html><head></head><body>
-Field | Type | Description
--- | -- | --
-uid | string | UID of user responding (users/{uid}).
-score | int | NPS score (typically 0–10).
-created_time | timestamp | When the survey response was captured.
-
-</body></html><!--EndFragment-->
-</body>
-</html>
+* `uid` | string | UID of user responding (users/{uid}).
+* `score` | int | NPS score (typically 0–10).
+* `created_time` | DateTime | When the survey response was captured.
 
 ## JSON Schema
-305Soft standard JSON schema
+LikeMind follows the 305Soft standard JSON schema format
+
+`users` Schema
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LikeMind User Document",
+  "type": "object",
+  "required": ["uid", "email", "created_time"],
+  "properties": {
+    "uid": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "display_name": { "type": "string" },
+    "photo_url": { "type": "string", "format": "uri" },
+    "created_time": { "type": "string", "format": "date-time" },
+    "FirstName": { "type": "string" },
+    "LastName": { "type": "string" },
+    "Birthday": { "type": ["string", "null"], "format": "date-time" },
+    "Interests": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "AboutMe": { "type": "string" },
+    "School": { "type": "string" },
+    "SchoolYear": { "type": ["string", "integer"] },
+    "phone_number": { "type": "string" },
+    "Major": { "type": "string" },
+    "FinishedOnboarding": { "type": "boolean" },
+    "loginCount": { "type": "integer", "minimum": 0 },
+    "blocked": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "blockedBy": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "friends": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "friendsWithUser": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
+```
+
+`friend_requests` Schema
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Friend Request Document",
+  "type": "object",
+  "required": ["fromUserRef", "toUserRef", "status", "createdAt"],
+  "properties": {
+    "fromUserRef": { "type": "string" }, 
+    "toUserRef": { "type": "string" },
+    "status": { "type": "string", "enum": ["pending", "accepted", "declined"] },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "respondedAt": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "additionalProperties": true
+}
+```
+
+`chats` Schema
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chat Document",
+  "type": "object",
+  "required": ["users"],
+  "properties": {
+    "users": {
+      "type": "array",
+      "items": { "type": "string" }  // Firestore references as string paths
+    },
+    "lastMessage": { "type": ["string", "null"] },
+    "lastMessageUser": { "type": ["string", "null"] },
+    "messages": { "type": ["string", "null"] },
+    "lastMessageTime": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "additionalProperties": true
+}
+```
+
+`messages` (subcollection) Schema
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Chat Message Document",
+  "type": "object",
+  "required": ["senderID", "content", "timestamp"],
+  "properties": {
+    "senderID": { "type": "string" },
+    "content": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}
+```
+
+`nps_responses` Schema
+```
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "NPS Response Document",
+  "type": "object",
+  "required": ["uid", "score", "created_time"],
+  "properties": {
+    "uid": { "type": "string" },
+    "score": { "type": "integer", "minimum": 0, "maximum": 10 },
+    "created_time": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}
+```
