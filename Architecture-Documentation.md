@@ -34,7 +34,7 @@ This document provides a comprehensive overview of the front and backend archite
                                           │ HTTPS Requests, Auth Tokens, Streams
                                           ▼
        ┌────────────────────────────────────────────────────────────────────────────────┐
-       │                                      FIREBASE                                  │
+       │                                      BACKEND (firebase)                        │
        └────────────────────────────────────────────────────────────────────────────────┘
                                           │
              ┌───────────────────────────────────────────────────────────────────────┐
