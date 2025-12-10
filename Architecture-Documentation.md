@@ -6,18 +6,18 @@ This document provides a comprehensive overview of the front and backend archite
 ## Architecture Diagram. 
 ```
                           ┌──────────────────────────────────────────────────┐
-                          │                    FRONTEND                     │
-                          │                (FlutterFlow App)                │
+                          │                    FRONTEND                      │
+                          │                (FlutterFlow App)                 │
                           └──────────────────────────────────────────────────┘
                                           │               ▲
                                           │               │
                                           ▼               │
                    ┌─────────────────────────────────────────────────────────┐
                    │                    UI LAYER (FlutterFlow)               │
-                   │  - Pages (Login, Signup, Discovery, Profile, Chat)       │
-                   │  - Components (Cards, Chat Bubbles, Profile Widgets)     │
-                   │  - Navigation, Routing, Theming                          │
-                   │  - State Mgmt: Local State, FFAppState, Stream Builders  │
+                   │  - Pages (Login, Signup, Discovery, Profile, Chat)      │
+                   │  - Components (Cards, Chat Bubbles, Profile Widgets)    │
+                   │  - Navigation, Routing, Theming                         │
+                   │  - State Mgmt: Local State, FFAppState, Stream Builder  │
                    └─────────────────────────────────────────────────────────┘
                                           │
                                           │ Actions: Firebase Calls,
@@ -25,16 +25,16 @@ This document provides a comprehensive overview of the front and backend archite
                                           ▼
           ┌────────────────────────────────────────────────────────────────────────┐
           │                 FRONTEND LOGIC (Generated Flutter/Dart)                │
-          │   - API Requests (Majors/Hobbies JSON via Firebase Storage API)       │
-          │   - Firebase Query Builders                                           │
-          │   - Authentication Handlers                                           │
-          │   - Real-Time Firestore Listeners                                    │
+          │   - API Requests (Majors/Hobbies JSON via Firebase Storage API)        │
+          │   - Firebase Query Builders                                            │
+          │   - Authentication Handlers                                            │
+          │   - Real-Time Firestore Listeners                                      │
           └────────────────────────────────────────────────────────────────────────┘
                                           │
                                           │ HTTPS Requests, Auth Tokens, Streams
                                           ▼
        ┌────────────────────────────────────────────────────────────────────────────────┐
-       │                                BACKEND (firebase)                              │
+       │                                BACKEND (Firebase)                              │
        └────────────────────────────────────────────────────────────────────────────────┘
                                           │
              ┌───────────────────────────────────────────────────────────────────────┐
@@ -46,8 +46,8 @@ This document provides a comprehensive overview of the front and backend archite
                                           │
                                           ▼
              ┌───────────────────────────────────────────────────────────────────────┐
-             │                              Firestore                               │
-             │   users Collection: Profile data, interests, school, friends, etc.   │
+             │                              Firestore                                │
+             │   users Collection: Profile data, interests, school, friends, etc.    │
              │   friend_requests Collection: Pending/accepted requests               │
              │   chats Collection: Chat threads + subcollection of messages          │
              │   nps_responses Collection: NPS scores                                │
@@ -67,11 +67,11 @@ This document provides a comprehensive overview of the front and backend archite
                                           ▼
              ┌───────────────────────────────────────────────────────────────────────┐
              │                           Firebase Analytics                          │
-             │   - Tracks signup, login, onboarding                                 │
-             │   - Discovery interactions                                           │
-             │   - Matches viewed, messages sent                                    │
-             │   - Friend request actions                                           │
-             │   - App retention + engagement metrics                               │
+             │   - Tracks signup, login, onboarding                                  │
+             │   - Discovery interactions                                            │
+             │   - Matches viewed, messages sent                                     │
+             │   - Friend request actions                                            │ 
+             │   - App retention + engagement metrics                                │
              └───────────────────────────────────────────────────────────────────────┘
                                           │
                                           ▼
