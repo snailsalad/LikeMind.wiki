@@ -12,7 +12,7 @@ Authentication is used to verify user credentials during the login process and f
 
 #### Authentication Methods
 
-*     Email/Password: LikeMind uses email/password-based authentication for user account creation and sign-in. This method allows users to register, log in, and manage their accounts securely.
+* Email/Password: LikeMind uses email/password-based authentication for user account creation and sign-in. This method allows users to register, log in, and manage their accounts securely.
 
 #### Custom Authentication Rules
 We have a custom authentication rule to only accept emails that end in `.edu`
@@ -26,7 +26,7 @@ The `matching` function is used as part of our algorithm to calculate a match% t
 
 Function Trigger:
 
-    *The function is triggered every time a new profile is created
+* The function is triggered every time a new profile is created
 
 Cloud Function Code:
 
@@ -77,7 +77,17 @@ Rules:
 
 
 ## Metrics/Analytics
-Describe how all metrics are collected referring to specific services on the backend (e.g. Firebase Analytics).
+Metric 1 - Net Promoter Score - Stores responses in nps_responses
+
+Metric 2 - Daily Active Users (DAU) - Uses Google Analytics
+
+Metric 3 - Click-Through Rate (CTR) - Use custom events to measure rate of clicks through the Golden Path
+
+Metric 4 - Adoption - New users in Google Analytics
+
+Metric 5 - Retention - Measured in Firebase
+
+Metric 6 - Task Success - Measured in Firebase but requires manual analysis to determine success
 
 ## A/B Testing
 ### Background Color A/B Test:
