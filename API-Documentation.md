@@ -20,7 +20,8 @@ The endpoint retrieves data of a list of majors and hobbies for use in user prof
 #### Response Format:
 * Body (majors):
 The API returns a JSON object with various majors. Below is a partial example
-```{
+```
+{
 "majors": [
 "Accounting",
 "Africana Studies ",
@@ -30,12 +31,14 @@ The API returns a JSON object with various majors. Below is a partial example
 "Art B.F.A.",
 "Art History ",
 ]
-}```
+}
+```
 
 
 * Body (hobbies)
 The API returns a JSON object with various hobbies. Below is a partial example
-```[
+```
+[
 	{
 		"title": "3D printing",
 		"category": "General",
@@ -86,7 +89,8 @@ The API returns a JSON object with various hobbies. Below is a partial example
 		"category": "General",
 		"subCategory": "Indoors"
 	},
-]```
+]
+```
 
 #### Authentication
 This API does not require any authentication other than the User-Agent HTTP header, which is necessary to avoid being blocked by the server.
