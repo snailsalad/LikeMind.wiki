@@ -4,7 +4,111 @@
 This document provides a comprehensive overview of the front and backend architecture used in the LikeMind app. It highlights the structure, major components, libraries, and tools used to ensure the app delivers a seamless and efficient user experience and how these features work together.
 
 ## Architecture Diagram. 
-To Do
+```
+                          ┌──────────────────────────────────────────────────┐
+                          │                    FRONTEND                     │
+                          │                (FlutterFlow App)                │
+                          └──────────────────────────────────────────────────┘
+                                          │               ▲
+                                          │               │
+                                          ▼               │
+                   ┌─────────────────────────────────────────────────────────┐
+                   │                    UI LAYER (FlutterFlow)               │
+                   │  - Pages (Login, Signup, Discovery, Profile, Chat)       │
+                   │  - Components (Cards, Chat Bubbles, Profile Widgets)     │
+                   │  - Navigation, Routing, Theming                          │
+                   │  - State Mgmt: Local State, FFAppState, Stream Builders  │
+                   └─────────────────────────────────────────────────────────┘
+                                          │
+                                          │ Actions: Firebase Calls,
+                                          │ UI Events, API Requests
+                                          ▼
+          ┌────────────────────────────────────────────────────────────────────────┐
+          │                 FRONTEND LOGIC (Generated Flutter/Dart)                │
+          │   - API Requests (Majors/Hobbies JSON via Firebase Storage API)       │
+          │   - Firebase Query Builders                                           │
+          │   - Authentication Handlers                                           │
+          │   - Real-Time Firestore Listeners                                    │
+          └────────────────────────────────────────────────────────────────────────┘
+                                          │
+                                          │ HTTPS Requests, Auth Tokens, Streams
+                                          ▼
+       ┌────────────────────────────────────────────────────────────────────────────────┐
+       │                                      FIREBASE                                  │
+       └────────────────────────────────────────────────────────────────────────────────┘
+                                          │
+             ┌───────────────────────────────────────────────────────────────────────┐
+             │                         Firebase Authentication                       │
+             │   - Email/Password Sign-Up/Login                                      │
+             │   - Token refresh + session management                                │
+             │   - Protects access to Firestore/Storage                              │
+             └───────────────────────────────────────────────────────────────────────┘
+                                          │
+                                          ▼
+             ┌───────────────────────────────────────────────────────────────────────┐
+             │                              Firestore                               │
+             │   users Collection: Profile data, interests, school, friends, etc.   │
+             │   friend_requests Collection: Pending/accepted requests               │
+             │   chats Collection: Chat threads + subcollection of messages          │
+             │   nps_responses Collection: NPS scores                                │
+             │   Real-time listeners feed UI (Discovery, Chat, Friends)              │
+             └───────────────────────────────────────────────────────────────────────┘
+                                          │
+                                          ▼
+             ┌───────────────────────────────────────────────────────────────────────┐
+             │                             Firebase Storage                          │
+             │   - Upload / retrieval of profile images                              │
+             │   - Public JSON API for majors/hobbies                                │
+             │       GET /majors.json                                                │
+             │       GET /hobbies.json                                               │
+             │   - Used during onboarding + profile creation                         │
+             └───────────────────────────────────────────────────────────────────────┘
+                                          │
+                                          ▼
+             ┌───────────────────────────────────────────────────────────────────────┐
+             │                           Firebase Analytics                          │
+             │   - Tracks signup, login, onboarding                                 │
+             │   - Discovery interactions                                           │
+             │   - Matches viewed, messages sent                                    │
+             │   - Friend request actions                                           │
+             │   - App retention + engagement metrics                               │
+             └───────────────────────────────────────────────────────────────────────┘
+                                          │
+                                          ▼
+             ┌───────────────────────────────────────────────────────────────────────┐
+             │            Optional: Firebase Cloud Functions (Server Logic)          │
+             │       - Auto-accept workflows                                         │
+             │       - Push notifications on friend requests or chat messages        │
+             │       - Cleanup routines                                              │
+             │       - Future matchmaking/ML logic                                   │
+             └───────────────────────────────────────────────────────────────────────┘
+
+
+                                 ───────────────────────────────────
+                                   SUMMARY OF DATA FLOWS
+                                 ───────────────────────────────────
+
+  FRONTEND → AUTH
+        Email/Password → Token → Secured Firebase session
+
+  FRONTEND → FIRESTORE
+        - Read: user profiles, matches, friends, chats
+        - Write: friend requests, messages, profile updates
+        - Real-time updates stream directly into FlutterFlow UI
+
+  FRONTEND → STORAGE
+        - Upload profile images
+        - Fetch majors.json + hobbies.json API
+
+  FRONTEND → ANALYTICS
+        - Automatically sends event logs (view, click, message_sent)
+
+  FIRESTORE ↔ STREAM BUILDERS (FlutterFlow)
+        - Real-time sync: messages, friend updates, profile edits
+
+  OPTIONAL:
+        Cloud Functions trigger on Firestore changes → send notifications
+```
 
 ## Frontend Architecture. 
 LikeMind app front-end is built primarily using FlutterFlow, a visual development platform that simplifies the creation of UI components and app pages. This architecture is designed for modularity, scalability, and ease of collaboration among the development team. Figma is used for designing and prototyping the UI before it is implemented in FlutterFlow.
