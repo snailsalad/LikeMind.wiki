@@ -198,6 +198,7 @@ Stores core user profile information:
 * `blockedBy`
 * `friends`
 * `friendsWithUser`
+* `pendingFriendRequest`
 
 `friend_requests` Collection
 
@@ -207,6 +208,7 @@ Represents pending and resolved friend requests:
 * `status`
 * `createdAt`
 * `respondedAt`
+-- Collection ultimately unused but included for posterity
 
 `chats` Collection
 
