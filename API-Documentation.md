@@ -92,11 +92,5 @@ The API returns a JSON object with various hobbies. Below is a partial example
 ]
 ```
 
-#### Authentication
-This API does not require any authentication other than the User-Agent HTTP header, which is necessary to avoid being blocked by the server.
-
-## Request and Response Formats
-Details of the expected request and response formats, including headers, parameters, and body content. If JSON is used, then provide the JSON schema.
-
 ## Authentication
-Description of any authentication mechanisms used (e.g. API keys and how they are managed)
+This API does not require any authentication other than the User-Agent HTTP header, which is necessary to avoid being blocked by the server.
